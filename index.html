@@ -124,23 +124,24 @@
   const dot = document.querySelector('.cursor');
 
   let mx = innerWidth / 2, my = innerHeight / 2, cx = mx, cy = my;
-  let lastX = mx, angle = 0, spin = 0;
-  const BASE = 15; // degrees per second
+  let angle = 0, speed = 0, target = 0;
+  const HOVER_SPEED = 20; // degrees per second while hovered
+
+  // Record turns slowly only while the pointer is over it
+  disc.addEventListener('mouseenter', () => { target = HOVER_SPEED; });
+  disc.addEventListener('mouseleave', () => { target = 0; });
 
   if (fine) {
     addEventListener('mousemove', e => {
-      // Moving the mouse sideways "scratches" the record
-      spin += (e.clientX - lastX) * 6;
-      lastX = e.clientX;
       mx = e.clientX; my = e.clientY;
       dot.classList.add('on');
     }, { passive: true });
     document.addEventListener('mouseleave', () => dot.classList.remove('on'));
     addEventListener('mousedown', () => dot.classList.add('press'));
     addEventListener('mouseup', () => dot.classList.remove('press'));
-    document.querySelectorAll('a').forEach(a => {
-      a.addEventListener('mouseenter', () => dot.classList.add('big'));
-      a.addEventListener('mouseleave', () => dot.classList.remove('big'));
+    document.querySelectorAll('a, .record svg').forEach(el => {
+      el.addEventListener('mouseenter', () => dot.classList.add('big'));
+      el.addEventListener('mouseleave', () => dot.classList.remove('big'));
     });
   }
 
@@ -148,8 +149,8 @@
   function frame(t) {
     const dt = Math.min((t - t0) / 1000, 0.05); t0 = t;
     if (!reduce) {
-      spin *= Math.pow(0.04, dt);           // scratch momentum fades out
-      angle += (BASE + spin) * dt;
+      speed += (target - speed) * (1 - Math.pow(0.1, dt)); // ease in and out
+      angle += speed * dt;
       disc.style.transform = `rotate(${angle}deg)`;
     }
     if (fine) {
