@@ -32,9 +32,23 @@
   .row { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; }
   .brand { font-weight: 500; }
   .record { display: flex; justify-content: center; }
-  .record svg { width: 380px; max-width: 70vw; height: auto; animation: spin 24s linear infinite; }
-  @keyframes spin { to { transform: rotate(360deg); } }
-  @media (prefers-reduced-motion: reduce) { .record svg { animation: none; } }
+  .record svg { width: 380px; max-width: 70vw; height: auto; will-change: transform; }
+
+  /* Inverting cursor (mouse/trackpad only) */
+  .cursor { display: none; }
+  @media (pointer: fine) {
+    html, body, a { cursor: none; }
+    .cursor {
+      display: block; position: fixed; left: 0; top: 0; z-index: 9999;
+      width: 16px; height: 16px; margin: -8px 0 0 -8px; border-radius: 50%;
+      background: #fff; mix-blend-mode: difference; pointer-events: none;
+      transition: width .35s cubic-bezier(.2,.8,.2,1), height .35s cubic-bezier(.2,.8,.2,1), margin .35s cubic-bezier(.2,.8,.2,1), opacity .2s;
+      opacity: 0;
+    }
+    .cursor.on { opacity: 1; }
+    .cursor.big { width: 96px; height: 96px; margin: -48px 0 0 -48px; }
+    .cursor.press { width: 8px; height: 8px; margin: -4px 0 0 -4px; }
+  }
 
   .index { max-width: 1360px; margin: 0 auto; padding: 160px 40px 200px; }
   .index h2 { font: inherit; color: var(--muted); margin: 0 0 24px; }
@@ -99,6 +113,55 @@
     <a href="#" rel="noopener">Instagram</a>
   </nav>
 </footer>
+
+<div class="cursor" aria-hidden="true"></div>
+
+<script>
+(() => {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const fine = matchMedia('(pointer: fine)').matches;
+  const disc = document.querySelector('.record svg');
+  const dot = document.querySelector('.cursor');
+
+  let mx = innerWidth / 2, my = innerHeight / 2, cx = mx, cy = my;
+  let lastX = mx, angle = 0, spin = 0;
+  const BASE = 15; // degrees per second
+
+  if (fine) {
+    addEventListener('mousemove', e => {
+      // Moving the mouse sideways "scratches" the record
+      spin += (e.clientX - lastX) * 6;
+      lastX = e.clientX;
+      mx = e.clientX; my = e.clientY;
+      dot.classList.add('on');
+    }, { passive: true });
+    document.addEventListener('mouseleave', () => dot.classList.remove('on'));
+    addEventListener('mousedown', () => dot.classList.add('press'));
+    addEventListener('mouseup', () => dot.classList.remove('press'));
+    document.querySelectorAll('a').forEach(a => {
+      a.addEventListener('mouseenter', () => dot.classList.add('big'));
+      a.addEventListener('mouseleave', () => dot.classList.remove('big'));
+    });
+  }
+
+  let t0 = performance.now();
+  function frame(t) {
+    const dt = Math.min((t - t0) / 1000, 0.05); t0 = t;
+    if (!reduce) {
+      spin *= Math.pow(0.04, dt);           // scratch momentum fades out
+      angle += (BASE + spin) * dt;
+      disc.style.transform = `rotate(${angle}deg)`;
+    }
+    if (fine) {
+      const k = reduce ? 1 : 1 - Math.pow(0.0005, dt); // soft lag behind the pointer
+      cx += (mx - cx) * k; cy += (my - cy) * k;
+      dot.style.transform = `translate(${cx}px, ${cy}px)`;
+    }
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+})();
+</script>
 
 </body>
 </html>
