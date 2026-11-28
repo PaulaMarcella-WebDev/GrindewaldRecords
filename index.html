@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grindewald Records</title>
+<meta name="description" content="Birthday songs. Since always.">
+<meta name="theme-color" content="#0A0A0A">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%230A0A0A' stroke='%23F5F5F2'/%3E%3Ccircle cx='16' cy='16' r='5' fill='%23F5F5F2'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root { --bg:#0A0A0A; --fg:#F5F5F2; --muted:#8E8E89; --line:#2A2A28; }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0; background: var(--bg); color: var(--fg);
+    font-family: 'Inter Tight', system-ui, sans-serif;
+    font-size: 13px; letter-spacing: .01em;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--fg); text-decoration: none; transition: color .2s; }
+  a:hover, a:focus-visible { color: var(--muted); }
+  a:focus-visible { outline: 1px solid var(--fg); outline-offset: 4px; }
+  .muted { color: var(--muted); }
+
+  .hero {
+    height: 100vh; height: 100svh; min-height: 560px; max-height: 1000px;
+    padding: 32px 40px; display: flex; flex-direction: column; justify-content: space-between;
+  }
+  .row { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; }
+  .brand { font-weight: 500; }
+  .record { display: flex; justify-content: center; }
+  .record svg { width: 380px; max-width: 70vw; height: auto; animation: spin 24s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  @media (prefers-reduced-motion: reduce) { .record svg { animation: none; } }
+
+  .index { max-width: 1360px; margin: 0 auto; padding: 160px 40px 200px; }
+  .index h2 { font: inherit; color: var(--muted); margin: 0 0 24px; }
+  .index ul { list-style: none; margin: 0; padding: 0; border-bottom: 1px solid var(--line); }
+  .index a {
+    display: flex; justify-content: space-between; align-items: baseline; gap: 16px;
+    padding: 22px 0; border-top: 1px solid var(--line);
+  }
+  .cat { font-size: clamp(28px, 4vw, 48px); font-weight: 300; letter-spacing: -.03em; }
+
+  footer { padding: 32px 40px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; }
+  footer nav { display: flex; gap: 24px; }
+  footer a { color: var(--muted); } footer a:hover { color: var(--fg); }
+
+  @media (max-width: 600px) {
+    .hero, footer { padding: 24px 20px; }
+    .index { padding: 96px 20px 120px; }
+  }
+</style>
+</head>
+<body>
+
+<section class="hero" id="top">
+  <nav class="row" aria-label="Main">
+    <a href="#top" class="brand">Grindewald Records</a>
+    <a href="#index">Index</a>
+  </nav>
+
+  <div class="record">
+    <svg viewBox="0 0 400 400" role="img" aria-label="A vinyl record">
+      <circle cx="200" cy="200" r="198" fill="none" stroke="#F5F5F2" stroke-width="1"/>
+      <circle cx="200" cy="200" r="170" fill="none" stroke="#F5F5F2" stroke-width=".5" opacity=".35"/>
+      <circle cx="200" cy="200" r="140" fill="none" stroke="#F5F5F2" stroke-width=".5" opacity=".35"/>
+      <circle cx="200" cy="200" r="110" fill="none" stroke="#F5F5F2" stroke-width=".5" opacity=".35"/>
+      <circle cx="200" cy="200" r="64" fill="#F5F5F2"/>
+      <circle cx="200" cy="200" r="4" fill="#0A0A0A"/>
+    </svg>
+  </div>
+
+  <div class="row muted">
+    <span>Birthday songs</span>
+    <span>Since always</span>
+  </div>
+</section>
+
+<main class="index" id="index">
+  <h2>Index</h2>
+  <ul>
+    <!-- Replace href="#" with the real streaming link for each release -->
+    <li><a href="#"><span class="cat">GR 001</span><span>Listen</span></a></li>
+    <li><a href="#"><span class="cat">GR 002</span><span>Listen</span></a></li>
+    <li><a href="#"><span class="cat">GR 003</span><span>Listen</span></a></li>
+    <li><a href="#"><span class="cat">GR 004</span><span>Listen</span></a></li>
+  </ul>
+</main>
+
+<footer>
+  <span class="muted">© Grindewald</span>
+  <nav aria-label="Social">
+    <!-- Replace with real profile URLs -->
+    <a href="#" rel="noopener">Spotify</a>
+    <a href="#" rel="noopener">Instagram</a>
+  </nav>
+</footer>
+
+</body>
+</html>
